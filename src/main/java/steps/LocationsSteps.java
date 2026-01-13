@@ -22,7 +22,7 @@ public class LocationsSteps {
     public void selectCity(String cityName) {
         locationsPage.cityDropdownSelectedValue.shouldBe(visible).click();
 
-        $$("tbcx-dropdown-popover-item div.tbcx-dropdown-popover-item__title-container")
+        locationsPage.city
                 .findBy(text(cityName))
                 .shouldBe(visible)
                 .click();

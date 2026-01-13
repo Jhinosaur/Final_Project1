@@ -18,4 +18,6 @@ public class LocationsPage extends CommonPage {
     public ElementsCollection cards =
             $$("div.tbcx-pw-atm-branches-section__list .tbcx-pw-atm-branches-section__item, " +
                     "div.tbcx-pw-atm-branches-section__list [class*='item']");
+    public ElementsCollection city = $$("tbcx-dropdown-popover-item div.tbcx-dropdown-popover-item__title-container");
+
 }

@@ -13,6 +13,16 @@ public class CommonSteps {
         return this;
     }
 
+    public CommonSteps hoverForBus() {
+        commonPage.navForBus.shouldBe(visible).hover();
+        return this;
+    }
+
+    public CommonSteps clickPayments() {
+        commonPage.navPayments.shouldBe(visible).click();
+        return this;
+    }
+
     public CommonSteps clickLocations() {
         commonPage.navLocations.shouldBe(visible).click();
         return this;
