@@ -16,8 +16,7 @@ public class DifferentLocationsTest extends BaseTest {
     public void locationsAtmsFlow(String city, String tabTextGeo) {
 
         commonSteps
-                .hoverForMe()
-                .clickLocations();
+                .goToLocations();
 
         locationsSteps.shouldBeOpened();
         locationsSteps.selectCity(city);

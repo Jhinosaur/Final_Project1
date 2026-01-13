@@ -18,7 +18,17 @@ public class CommonSteps {
         return this;
     }
 
+    public CommonSteps clickCurrency() {
+        commonPage.navCurrency.shouldBe(visible).click();
+        return this;
+    }
+
+    public CommonSteps goToCurrencyExchange() {
+        return hoverForMe().clickCurrency();
+    }
+
     public CommonSteps goToLocations() {
         return hoverForMe().clickLocations();
     }
+
 }
