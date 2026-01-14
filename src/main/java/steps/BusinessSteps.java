@@ -4,7 +4,7 @@ import pages.BusinessPage;
 
 import static com.codeborne.selenide.Condition.*;
 
-public class BusinessSteps {
+public class BusinessSteps extends CommonSteps{
 
     private final CommonSteps commonSteps = new CommonSteps();
     private final BusinessPage businessPage = new BusinessPage();

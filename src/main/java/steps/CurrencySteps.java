@@ -1,13 +1,15 @@
 package steps;
 
-import com.codeborne.selenide.*;
+import com.codeborne.selenide.SelenideElement;
 import org.testng.Assert;
+import pages.CommonPage;
 import pages.CurrencyPage;
 
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.Wait;
+import static java.lang.Math.abs;
 
-
-public class CurrencySteps {
+public class CurrencySteps extends CommonSteps {
 
     private final CurrencyPage page = new CurrencyPage();
 
@@ -21,41 +23,41 @@ public class CurrencySteps {
 
     public CurrencySteps typeFromAmount(String value) {
         fromAmount()
-                .scrollIntoView(true)
+                .scrollIntoView("{block:'center'}")
                 .shouldBe(visible, enabled)
                 .clear();
 
         fromAmount().sendKeys(value);
         fromAmount().pressEnter();
+        return this;
+    }
+
+    public CurrencySteps waitUntilConversionMatchesRate(double inputAmount) {
+        double rate = parseNumber(page.exchangeRateValue.shouldBe(visible).getText());
+        double expected = inputAmount * rate;
+
+        Wait().until(driver -> {
+            String raw = toAmount().shouldBe(visible).getValue();
+            double actual = parseNumber(raw);
+            return abs(actual - expected) <= 0.02;
+        });
 
         return this;
     }
 
-    public CurrencySteps waitUntilConvertedNotZero() {
-        toAmount()
-                .shouldBe(visible)
-                .shouldNotHave(value("0"));
+    public CurrencySteps assertCalculationIsCorrect(double inputAmount) {
+        double rate = parseNumber(page.exchangeRateValue.shouldBe(visible).getText());
+        double actual = parseNumber(toAmount().shouldBe(visible).getValue());
+        double expected = inputAmount * rate;
 
+        Assert.assertEquals(actual, expected, 0.02);
         return this;
     }
 
-    public CurrencySteps assertConvertedIsNotEmptyOrZero() {
-        String converted = toAmount().shouldBe(visible).getValue();
-
-        Assert.assertNotNull(converted, "Converted amount should not be null");
-        Assert.assertFalse(converted.trim().isEmpty(), "Converted amount should not be empty");
-        Assert.assertNotEquals(converted.trim(), "0", "Converted amount should not be zero");
-
-        return this;
-    }
-
-
-    public CurrencySteps assertConvertedChangedFrom(String previousValue) {
-        toAmount().shouldBe(visible).shouldNotHave(value(previousValue));
-        return this;
-    }
-
-    public String getConvertedValue() {
-        return toAmount().shouldBe(visible).getValue();
+    private double parseNumber(String raw) {
+        if (raw == null) return 0.0;
+        String cleaned = raw.replaceAll("[^0-9,.-]", "").replace(",", ".");
+        if (cleaned.isEmpty()) return 0.0;
+        return Double.parseDouble(cleaned);
     }
 }

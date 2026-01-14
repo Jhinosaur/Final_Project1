@@ -6,6 +6,8 @@
             <class name="tests.DifferentLocationsTest"/>
             <class name="tests.CurrencyCheckTest"/>
             <class name="tests.PosTerminalPaymentTest"/>
+            <class name="tests.LocationByInputTest"/>
+            <class name="tests.LoanCalculatorTest"/>
         </classes>
     </test>
 

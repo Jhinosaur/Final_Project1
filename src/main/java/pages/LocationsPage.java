@@ -20,4 +20,12 @@ public class LocationsPage extends CommonPage {
                     "div.tbcx-pw-atm-branches-section__list [class*='item']");
     public ElementsCollection city = $$("tbcx-dropdown-popover-item div.tbcx-dropdown-popover-item__title-container");
 
+    public final SelenideElement locationSearchInput =
+            $("input.search-input");
+    public final SelenideElement mapWrapper =
+            $(".tbcx-pw-atm-branches-section__map-wrapper");
+    public final ElementsCollection locationCards =
+            $$(".tbcx-pw-atm-branches-section__list-wrapper app-atm-branches-section-list-item");
+
+
 }

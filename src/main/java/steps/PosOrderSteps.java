@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 import static com.codeborne.selenide.Condition.*;
 
-public class PosOrderSteps {
+public class PosOrderSteps extends CommonSteps{
 
     private final PosOrderPage page = new PosOrderPage();
 
