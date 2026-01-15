@@ -41,10 +41,6 @@ public class CommonSteps {
         return hoverForMe().clickLocations();
     }
 
-    public CommonSteps hoverLoans() {
-        commonPage.navLoans.shouldBe(visible).hover();
-        return this;
-    }
 
     public CommonSteps clickConsumerLoan() {
         commonPage.navConsumerLoan.shouldBe(visible).click();
@@ -52,9 +48,7 @@ public class CommonSteps {
     }
 
     public CommonSteps goToConsumerLoan() {
-        return hoverForMe()
-                .hoverLoans()
-                .clickConsumerLoan();
+        return hoverForMe().clickConsumerLoan();
     }
 
 
