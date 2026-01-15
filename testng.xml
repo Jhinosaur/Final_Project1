@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="TBC UI Suite" parallel="tests" thread-count="2">
+
+    <test name="all">
+        <classes>
+            <class name="tests.DifferentLocationsTest"/>
+            <class name="tests.CurrencyCheckTest"/>
+            <class name="tests.PosTerminalPaymentTest"/>
+            <class name="tests.LocationByInputTest"/>
+            <class name="tests.LoanCalculatorTest"/>
+        </classes>
+    </test>
+
+</suite>
