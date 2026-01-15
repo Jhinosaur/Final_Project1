@@ -6,6 +6,7 @@ import com.codeborne.selenide.SelenideElement;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
+import static data.Constants.MONTHLY;
 
 public class CalculatorPage extends CommonPage {
 
@@ -16,7 +17,7 @@ public class CalculatorPage extends CommonPage {
             $$("input[type='number']");
 
     public final SelenideElement monthlyPaymentLabel =
-            $(byText("ყოველთვიური შენატანი"));
+            $(byText(MONTHLY));
 
     public final SelenideElement monthlyPaymentValue =
             monthlyPaymentLabel.closest("div").$("div.tbcx-pw-calculated-info__number");

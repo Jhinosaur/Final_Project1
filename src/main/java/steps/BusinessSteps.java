@@ -3,6 +3,7 @@ package steps;
 import pages.BusinessPage;
 
 import static com.codeborne.selenide.Condition.*;
+import static data.Constants.DETAILS;
 
 public class BusinessSteps extends CommonSteps{
 
@@ -17,7 +18,7 @@ public class BusinessSteps extends CommonSteps{
 
         businessPage.posTerminalsButtons
                 .filter(visible)
-                .findBy(text("დეტალურად"))
+                .findBy(text(DETAILS))
                 .scrollIntoView("{block:'center'}")
                 .shouldBe(visible, enabled)
                 .click();
