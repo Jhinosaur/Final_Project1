@@ -4,6 +4,8 @@ import org.testng.annotations.Test;
 import steps.BusinessSteps;
 import steps.PosOrderSteps;
 
+import static data.Constants.INVALID;
+
 public class PosTerminalPaymentTest extends BaseTest{
     @Test
     public void shouldShowErrorsForInvalidPosOrderForm() {
@@ -15,7 +17,7 @@ public class PosTerminalPaymentTest extends BaseTest{
                 .hoverPosCard()
                 .clickBlueButton()
                 .switchToNewTab()
-                .typeInvalidIntoFirstField("spilo")
+                .typeInvalidIntoFirstField(INVALID)
                 .shouldSeeAnyValidationError();
     }
 }

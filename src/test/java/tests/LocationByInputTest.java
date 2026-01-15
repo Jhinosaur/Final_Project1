@@ -4,6 +4,9 @@ import org.testng.annotations.Test;
 import steps.CommonSteps;
 import steps.LocationsSteps;
 
+import static data.Constants.CHARGALI;
+import static data.Constants.CHAVCHAVADZE;
+
 public class LocationByInputTest extends BaseTest {
 
     @Test
@@ -16,8 +19,8 @@ public class LocationByInputTest extends BaseTest {
 
         locationsSteps.shouldBeOpened();
 
-        locationsSteps.searchDesiredLocation("ჩარგლის");
+        locationsSteps.searchDesiredLocation(CHARGALI);
 
-        locationsSteps.searchDesiredLocation("ჭავჭავაძის");
+        locationsSteps.searchDesiredLocation(CHAVCHAVADZE);
     }
 }
