@@ -16,7 +16,7 @@ public class CommonPage {
     public SelenideElement navLocations = $("a[href*='atms'][href*='branches']");
     public SelenideElement navPayments = $("a[href*='business/payment-systems']");
 
-    public SelenideElement navLoans = $$("tbcx-pw-navigation-item a").findBy(text("სესხები"));
+    public SelenideElement navLoans = $("a[href*='loans']");
 
     public SelenideElement navConsumerLoan = $("a[href*='/ka/loans/consumer-loan']");
 
