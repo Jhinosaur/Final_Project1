@@ -1,31 +1,43 @@
 package pages;
 
-import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.SelenideElement;
-
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
 public class LocationsPage extends CommonPage {
 
-    public SelenideElement root = $("app-atm-branches");
-    public SelenideElement cityDropdown = $("tbcx-dropdown-selector");
-    public SelenideElement cityDropdownSelectedValue = $("tbcx-dropdown-selector div.tbcx-label-selected-container");
+    public final Locator root;
+    public final Locator cityDropdown;
+    public final Locator cityDropdownSelectedValue;
 
-    public SelenideElement tabMenu = $("tbcx-pw-tab-menu");
-    public ElementsCollection tabItems = $$("tbcx-pw-tab-menu *");
+    public final Locator tabMenu;
+    public final Locator tabItems;
 
-    public ElementsCollection cards =
-            $$("div.tbcx-pw-atm-branches-section__list .tbcx-pw-atm-branches-section__item, " +
-                    "div.tbcx-pw-atm-branches-section__list [class*='item']");
-    public ElementsCollection city = $$("tbcx-dropdown-popover-item div.tbcx-dropdown-popover-item__title-container");
+    public final Locator cards;
+    public final Locator cityItems;
 
-    public final SelenideElement locationSearchInput =
-            $("input.search-input");
-    public final SelenideElement mapWrapper =
-            $(".tbcx-pw-atm-branches-section__map-wrapper");
-    public final ElementsCollection locationCards =
-            $$(".tbcx-pw-atm-branches-section__list-wrapper app-atm-branches-section-list-item");
+    public final Locator locationSearchInput;
+    public final Locator mapWrapper;
+    public final Locator locationCards;
 
+    public LocationsPage(Page page) {
+        super(page);
 
+        this.root = page.locator("app-atm-branches");
+        this.cityDropdown = page.locator("tbcx-dropdown-selector");
+        this.cityDropdownSelectedValue = page.locator("tbcx-dropdown-selector div.tbcx-label-selected-container");
+
+        this.tabMenu = page.locator("tbcx-pw-tab-menu");
+        this.tabItems = page.locator("tbcx-pw-tab-menu *");
+
+        this.cards = page.locator(
+                "div.tbcx-pw-atm-branches-section__list .tbcx-pw-atm-branches-section__item, " +
+                        "div.tbcx-pw-atm-branches-section__list [class*='item']"
+        );
+
+        this.cityItems = page.locator("tbcx-dropdown-popover-item div.tbcx-dropdown-popover-item__title-container");
+
+        this.locationSearchInput = page.locator("input.search-input");
+        this.mapWrapper = page.locator(".tbcx-pw-atm-branches-section__map-wrapper");
+        this.locationCards = page.locator(".tbcx-pw-atm-branches-section__list-item");
+    }
 }

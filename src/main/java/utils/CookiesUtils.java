@@ -1,22 +1,25 @@
 package utils;
 
-import com.codeborne.selenide.SelenideElement;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
-import static com.codeborne.selenide.Selenide.open;
+import java.util.List;
+
 import static data.Constants.BASE_URL;
 
 public class CookiesUtils {
 
-    public static void openBaseAndAcceptCookies() {
-        open(BASE_URL);
+    private static final String ACCEPT_BTN =
+            "div.tbcx-pw-cookie-consent__actions button.primary";
 
-        SelenideElement accept =
-                $("div.tbcx-pw-cookie-consent__actions button.primary");
+    public static void openBaseAndAcceptCookies(Page page) {
+        page.navigate(BASE_URL);
 
-        accept.click();
+        Locator accept = page.locator(ACCEPT_BTN);
+        if (accept.count() > 0) {
+            try {
+                accept.first().click(new Locator.ClickOptions().setTimeout(3000));
+            } catch (Exception ignored) { }
+        }
     }
 }

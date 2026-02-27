@@ -1,57 +1,66 @@
 package steps;
 
-import com.codeborne.selenide.SelenideElement;
+import com.microsoft.playwright.Page;
 import org.testng.Assert;
-import pages.CommonPage;
 import pages.CurrencyPage;
 
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.Wait;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import static java.lang.Math.abs;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CurrencySteps extends CommonSteps {
 
-    private final CurrencyPage page = new CurrencyPage();
+    private final CurrencyPage currencyPage;
 
-    private SelenideElement fromAmount() {
-        return page.amountInputs.get(0);
-    }
-
-    private SelenideElement toAmount() {
-        return page.amountInputs.get(1);
+    public CurrencySteps(Page page) {
+        super(page);
+        this.currencyPage = new CurrencyPage(page);
     }
 
     public CurrencySteps typeFromAmount(String value) {
-        fromAmount()
-                .scrollIntoView("{block:'center'}")
-                .shouldBe(visible, enabled)
-                .clear();
-
-        fromAmount().sendKeys(value);
-        fromAmount().pressEnter();
+        assertThat(currencyPage.fromAmountInput).isVisible();
+        currencyPage.fromAmountInput.scrollIntoViewIfNeeded();
+        currencyPage.fromAmountInput.fill(value);
+        currencyPage.fromAmountInput.press("Enter");
         return this;
     }
 
     public CurrencySteps waitUntilConversionMatchesRate(double inputAmount) {
-        double rate = parseNumber(page.exchangeRateValue.shouldBe(visible).getText());
+        assertThat(currencyPage.rateDescription).isVisible();
+
+        double rate = readRateFromDescription(currencyPage.rateDescription.textContent());
         double expected = inputAmount * rate;
 
-        Wait().until(driver -> {
-            String raw = toAmount().shouldBe(visible).getValue();
+        long deadline = System.currentTimeMillis() + 10_000;
+        while (System.currentTimeMillis() < deadline) {
+            String raw = currencyPage.toAmountInput.inputValue();
             double actual = parseNumber(raw);
-            return abs(actual - expected) <= 0.02;
-        });
 
-        return this;
+            if (abs(actual - expected) <= 0.02) return this;
+            page.waitForTimeout(200);
+        }
+
+        throw new AssertionError("Conversion did not match expected value within tolerance.");
     }
 
     public CurrencySteps assertCalculationIsCorrect(double inputAmount) {
-        double rate = parseNumber(page.exchangeRateValue.shouldBe(visible).getText());
-        double actual = parseNumber(toAmount().shouldBe(visible).getValue());
+        double rate = readRateFromDescription(currencyPage.rateDescription.textContent());
+        double actual = parseNumber(currencyPage.toAmountInput.inputValue());
         double expected = inputAmount * rate;
 
         Assert.assertEquals(actual, expected, 0.02);
         return this;
+    }
+
+    private double readRateFromDescription(String text) {
+        if (text == null) return 0.0;
+
+        Matcher m = Pattern.compile("=\\s*([0-9]+(?:[\\.,][0-9]+)?)").matcher(text);
+        if (!m.find()) return 0.0;
+
+        return parseNumber(m.group(1));
     }
 
     private double parseNumber(String raw) {

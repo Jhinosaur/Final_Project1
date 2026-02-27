@@ -1,72 +1,81 @@
 package steps;
 
-import com.codeborne.selenide.SelenideElement;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.assertions.LocatorAssertions;
 import pages.LocationsPage;
 
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.$$;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-public class LocationsSteps extends CommonSteps{
+public class LocationsSteps extends CommonSteps {
 
-    public LocationsPage locationsPage = new LocationsPage();
+    public final LocationsPage locationsPage;
+
+    public LocationsSteps(Page page) {
+        super(page);
+        this.locationsPage = new LocationsPage(page);
+    }
 
     public void shouldBeOpened() {
-        locationsPage.root.shouldBe(visible);
-        locationsPage.cityDropdown.shouldBe(visible);
-        locationsPage.tabMenu.shouldBe(visible);
+        assertThat(locationsPage.root).isVisible();
+        assertThat(locationsPage.cityDropdown).isVisible();
+        assertThat(locationsPage.tabMenu).isVisible();
     }
-
-
 
     public void selectCity(String cityName) {
-        locationsPage.cityDropdownSelectedValue.shouldBe(visible).click();
+        locationsPage.cityDropdownSelectedValue.click();
 
-        locationsPage.city
-                .findBy(text(cityName))
-                .shouldBe(visible)
-                .click();
+        Locator option = locationsPage.cityItems
+                .filter(new Locator.FilterOptions().setHasText(cityName))
+                .first();
 
-        locationsPage.cityDropdownSelectedValue.shouldHave(text(cityName));
+        assertThat(option).isVisible();
+        option.click();
+
+        assertThat(locationsPage.cityDropdownSelectedValue).containsText(cityName);
     }
 
-
-
     public void clickTab(String tabTextGeo) {
-        locationsPage.tabItems.findBy(text(tabTextGeo)).shouldBe(visible).click();
+        Locator tab = locationsPage.tabItems
+                .filter(new Locator.FilterOptions().setHasText(tabTextGeo))
+                .first();
+
+        assertThat(tab).isVisible();
+        tab.click();
     }
 
     public void shouldHaveResults() {
-        locationsPage.cards.first().shouldBe(visible);
+        assertThat(locationsPage.cards.first()).isVisible();
     }
 
-    //second
     public LocationsSteps clearSearch() {
-        locationsPage.locationSearchInput
-                .scrollIntoView("{block:'center'}")
-                .shouldBe(visible, enabled)
-                .clear();
+        assertThat(locationsPage.locationSearchInput).isVisible();
+        locationsPage.locationSearchInput.fill("");
         return this;
     }
 
     public LocationsSteps typeSearch(String textToType) {
-        locationsPage.locationSearchInput
-                .shouldBe(visible, enabled)
-                .setValue(textToType);
+        assertThat(locationsPage.locationSearchInput).isVisible();
+        locationsPage.locationSearchInput.fill(textToType);
         return this;
     }
 
     public LocationsSteps submitSearch() {
-        locationsPage.locationSearchInput.pressEnter();
+        locationsPage.locationSearchInput.press("Enter");
         return this;
     }
 
     public LocationsSteps waitListHasResults() {
-        locationsPage.locationCards.first().shouldBe(visible);
+
+        assertThat(locationsPage.locationCards.first())
+                .isVisible(new LocatorAssertions.IsVisibleOptions()
+                        .setTimeout(10000));
+
         return this;
     }
 
     public LocationsSteps waitMapIsRendered() {
-        locationsPage.mapWrapper.shouldBe(visible);
+        assertThat(locationsPage.mapWrapper).isVisible();
         return this;
     }
 
@@ -78,4 +87,7 @@ public class LocationsSteps extends CommonSteps{
                 .waitMapIsRendered();
     }
 
+    public int getResultsCount() {
+        return locationsPage.locationCards.count();
+    }
 }

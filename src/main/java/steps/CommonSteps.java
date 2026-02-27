@@ -1,35 +1,52 @@
 package steps;
 
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import pages.CommonPage;
 
-import static com.codeborne.selenide.Condition.visible;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CommonSteps {
 
-    public CommonPage commonPage = new CommonPage();
+    protected final Page page;
+    protected final CommonPage commonPage;
+
+    public CommonSteps(Page page) {
+        this.page = page;
+        this.commonPage = new CommonPage(page);
+    }
 
     public CommonSteps hoverForMe() {
-        commonPage.navForMe.shouldBe(visible).hover();
-        return this;
-    }
+        if (commonPage.burgerButton.isVisible()) {
 
-    public CommonSteps hoverForBus() {
-        commonPage.navForBus.shouldBe(visible).hover();
-        return this;
-    }
+            commonPage.burgerButton.waitFor(new Locator.WaitForOptions()
+                    .setState(WaitForSelectorState.VISIBLE)
+                    .setTimeout(10000));
 
-    public CommonSteps clickPayments() {
-        commonPage.navPayments.shouldBe(visible).click();
-        return this;
-    }
+            commonPage.burgerButton.click();
 
-    public CommonSteps clickLocations() {
-        commonPage.navLocations.shouldBe(visible).click();
+            Locator forMe = page.getByText("ჩემთვის");
+            forMe.waitFor(new Locator.WaitForOptions()
+                    .setState(WaitForSelectorState.VISIBLE)
+                    .setTimeout(10000));
+
+            forMe.click();
+
+        } else {
+
+            assertThat(commonPage.navForMe).isVisible();
+            commonPage.navForMe.hover();
+
+            assertThat(page.locator("tbcx-pw-mega-menu")).isVisible();
+        }
+
         return this;
     }
 
     public CommonSteps clickCurrency() {
-        commonPage.navCurrency.shouldBe(visible).click();
+        assertThat(commonPage.navCurrency).isVisible();
+        commonPage.navCurrency.click();
         return this;
     }
 
@@ -37,19 +54,42 @@ public class CommonSteps {
         return hoverForMe().clickCurrency();
     }
 
+    public CommonSteps hoverForBus() {
+        assertThat(commonPage.navForBus).isVisible();
+        commonPage.navForBus.hover();
+        return this;
+    }
+
+    public CommonSteps clickPayments() {
+        assertThat(commonPage.navPayments).isVisible();
+        commonPage.navPayments.click();
+        return this;
+    }
+
+    public CommonSteps clickLocations() {
+        assertThat(commonPage.navLocations).isVisible();
+        commonPage.navLocations.click();
+        return this;
+    }
+
+    public CommonSteps clickOffers() {
+        assertThat(commonPage.navOffers).isVisible();
+        commonPage.navOffers.click();
+        return this;
+    }
+
+
     public CommonSteps goToLocations() {
         return hoverForMe().clickLocations();
     }
 
-
     public CommonSteps clickConsumerLoan() {
-        commonPage.navConsumerLoan.shouldBe(visible).click();
+        assertThat(commonPage.navConsumerLoan).isVisible();
+        commonPage.navConsumerLoan.click();
         return this;
     }
 
     public CommonSteps goToConsumerLoan() {
         return hoverForMe().clickConsumerLoan();
     }
-
-
 }

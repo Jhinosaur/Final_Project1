@@ -2,21 +2,17 @@ package tests;
 
 import org.testng.annotations.Test;
 import steps.CalculatorSteps;
-import steps.CommonSteps;
 import steps.LoanSteps;
 
 public class LoanCalculatorTest extends BaseTest {
 
     @Test
     public void shouldEstimateMonthlyPaymentBasedOnAmountAndDuration() {
+        commonSteps.goToConsumerLoan();
 
-        new CommonSteps()
-                .goToConsumerLoan();
+        new LoanSteps(page).clickProceedToCalculator();
 
-        new LoanSteps()
-                .clickProceedToCalculator();
-
-        new CalculatorSteps()
+        new CalculatorSteps(page)
                 .shouldBeOpened()
                 .setAmount(12000)
                 .setDurationMonths(48)

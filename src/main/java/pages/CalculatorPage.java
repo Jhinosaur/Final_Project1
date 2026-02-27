@@ -1,24 +1,26 @@
 package pages;
 
-import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.SelenideElement;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
 import static data.Constants.MONTHLY;
 
 public class CalculatorPage extends CommonPage {
 
-    public final SelenideElement root =
-            $("app-calculator, tbcx-pw-calculator");
+    public final Locator root;
+    public final Locator numberInputs;
 
-    public final ElementsCollection numberInputs =
-            $$("input[type='number']");
+    public final Locator monthlyPaymentValue;
 
-    public final SelenideElement monthlyPaymentLabel =
-            $(byText(MONTHLY));
+    public CalculatorPage(Page page) {
+        super(page);
 
-    public final SelenideElement monthlyPaymentValue =
-            monthlyPaymentLabel.closest("div").$("div.tbcx-pw-calculated-info__number");
+        this.root = page.locator("tbcx-pw-calculator");
+
+        this.numberInputs = root.locator("input[type='number']");
+
+        this.monthlyPaymentValue =
+                root.locator("div.tbcx-pw-calculated-info__number")
+                        .first();
+    }
 }

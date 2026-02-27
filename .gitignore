@@ -3,3 +3,8 @@ target
 .mvn
 */.iml
 build
+node_modules/
+visual-tests/node_modules/
+visual-tests/backstop_data/bitmaps_test/
+visual-tests/backstop_data/html_report/
+visual-tests/backstop_data/ci_report/

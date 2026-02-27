@@ -1,27 +1,31 @@
 package steps;
 
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 import pages.BusinessPage;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 import static data.Constants.DETAILS;
 
-public class BusinessSteps extends CommonSteps{
+public class BusinessSteps extends CommonSteps {
 
-    private final CommonSteps commonSteps = new CommonSteps();
-    private final BusinessPage businessPage = new BusinessPage();
+    private final BusinessPage businessPage;
+
+    public BusinessSteps(Page page) {
+        super(page);
+        this.businessPage = new BusinessPage(page);
+    }
 
     public BusinessSteps goToPosTerminals() {
+        hoverForBus().clickPayments();
 
-        commonSteps
-                .hoverForBus()
-                .clickPayments();
+        Locator detailsBtn = businessPage.posTerminalsButtons
+                .filter(new Locator.FilterOptions().setHasText(DETAILS))
+                .first();
 
-        businessPage.posTerminalsButtons
-                .filter(visible)
-                .findBy(text(DETAILS))
-                .scrollIntoView("{block:'center'}")
-                .shouldBe(visible, enabled)
-                .click();
+        assertThat(detailsBtn).isVisible();
+        detailsBtn.scrollIntoViewIfNeeded();
+        detailsBtn.click();
 
         return this;
     }
