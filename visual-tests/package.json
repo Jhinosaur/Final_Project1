@@ -1,0 +1,15 @@
+{
+  "name": "final_project1",
+  "version": "1.0.0",
+  "description": "Why automate this?\r I automated 2 location tests, which test if the users inputs work and the cities show correct places.\r Loan Calculator was also tested so that it shows the correct amount.\r Pos Terminal payment test shows that we get an error message on incorrect information.\r Currency Check test shows that currency exchange rate is calculated correctly.\r All these tests are important because users will be using these pages and tools .",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "backstopjs": "^6.3.25"
+  }
+}
