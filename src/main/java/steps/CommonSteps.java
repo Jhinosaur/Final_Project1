@@ -3,6 +3,7 @@ package steps;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import io.qameta.allure.Step;
 import pages.CommonPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -50,6 +51,7 @@ public class CommonSteps {
         return this;
     }
 
+    @Step("Navigate to Currency Exchange page")
     public CommonSteps goToCurrencyExchange() {
         return hoverForMe().clickCurrency();
     }
@@ -79,6 +81,7 @@ public class CommonSteps {
     }
 
 
+    @Step("Navigate to Locations page")
     public CommonSteps goToLocations() {
         return hoverForMe().clickLocations();
     }
@@ -89,6 +92,7 @@ public class CommonSteps {
         return this;
     }
 
+    @Step("Navigate to Consumer Loan page")
     public CommonSteps goToConsumerLoan() {
         return hoverForMe().clickConsumerLoan();
     }

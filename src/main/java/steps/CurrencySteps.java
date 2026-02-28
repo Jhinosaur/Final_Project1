@@ -1,6 +1,7 @@
 package steps;
 
 import com.microsoft.playwright.Page;
+import io.qameta.allure.Step;
 import org.testng.Assert;
 import pages.CurrencyPage;
 
@@ -19,6 +20,7 @@ public class CurrencySteps extends CommonSteps {
         this.currencyPage = new CurrencyPage(page);
     }
 
+    @Step("Type amount in FROM field: {value}")
     public CurrencySteps typeFromAmount(String value) {
         assertThat(currencyPage.fromAmountInput).isVisible();
         currencyPage.fromAmountInput.scrollIntoViewIfNeeded();
@@ -27,6 +29,7 @@ public class CurrencySteps extends CommonSteps {
         return this;
     }
 
+    @Step("Wait until conversion matches exchange rate for input: {inputAmount}")
     public CurrencySteps waitUntilConversionMatchesRate(double inputAmount) {
         assertThat(currencyPage.rateDescription).isVisible();
 
@@ -45,6 +48,7 @@ public class CurrencySteps extends CommonSteps {
         throw new AssertionError("Conversion did not match expected value within tolerance.");
     }
 
+    @Step("Verify currency calculation is correct for input: {inputAmount}")
     public CurrencySteps assertCalculationIsCorrect(double inputAmount) {
         double rate = readRateFromDescription(currencyPage.rateDescription.textContent());
         double actual = parseNumber(currencyPage.toAmountInput.inputValue());

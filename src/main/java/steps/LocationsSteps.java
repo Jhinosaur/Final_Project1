@@ -4,6 +4,7 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.assertions.LocatorAssertions;
 import pages.LocationsPage;
+import io.qameta.allure.Step;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
@@ -16,12 +17,14 @@ public class LocationsSteps extends CommonSteps {
         this.locationsPage = new LocationsPage(page);
     }
 
+    @Step("Verify Locations page is opened")
     public void shouldBeOpened() {
         assertThat(locationsPage.root).isVisible();
         assertThat(locationsPage.cityDropdown).isVisible();
         assertThat(locationsPage.tabMenu).isVisible();
     }
 
+    @Step("Select city: {cityName}")
     public void selectCity(String cityName) {
         locationsPage.cityDropdownSelectedValue.click();
 
@@ -35,6 +38,7 @@ public class LocationsSteps extends CommonSteps {
         assertThat(locationsPage.cityDropdownSelectedValue).containsText(cityName);
     }
 
+    @Step("Click tab: {tabTextGeo}")
     public void clickTab(String tabTextGeo) {
         Locator tab = locationsPage.tabItems
                 .filter(new Locator.FilterOptions().setHasText(tabTextGeo))
@@ -79,6 +83,7 @@ public class LocationsSteps extends CommonSteps {
         return this;
     }
 
+    @Step("Search for location: {location}")
     public LocationsSteps searchDesiredLocation(String location) {
         return clearSearch()
                 .typeSearch(location)
@@ -87,6 +92,7 @@ public class LocationsSteps extends CommonSteps {
                 .waitMapIsRendered();
     }
 
+    @Step("Get results count")
     public int getResultsCount() {
         return locationsPage.locationCards.count();
     }

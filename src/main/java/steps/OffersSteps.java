@@ -2,6 +2,7 @@ package steps;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import io.qameta.allure.Step;
 import pages.OffersPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -15,6 +16,7 @@ public class OffersSteps extends CommonSteps {
         this.offersPage = new OffersPage(page);
     }
 
+    @Step("Open Offers page")
     public void openOffersPage() {
         hoverForMe();
         clickOffers();
@@ -22,6 +24,7 @@ public class OffersSteps extends CommonSteps {
         offersPage.readMoreButton.click();
     }
 
+    @Step("Select filter by label: {labelText}")
     public void selectFilterByLabel(String labelText) {
 
         int before = getOffersCount();
@@ -36,6 +39,7 @@ public class OffersSteps extends CommonSteps {
         assertThat(offersPage.offerCards.first()).isVisible();
     }
 
+    @Step("Get current offers count")
     public int getOffersCount() {
         return offersPage.offerCards.count();
     }

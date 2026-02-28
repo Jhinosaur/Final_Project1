@@ -1,6 +1,7 @@
 package steps;
 
 import com.microsoft.playwright.Page;
+import io.qameta.allure.Step;
 import pages.LoanPage;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -15,6 +16,7 @@ public class LoanSteps {
         this.loanPage = new LoanPage(page);
     }
 
+    @Step("Proceed to the calculator page")
     public LoanSteps clickProceedToCalculator() {
         assertThat(loanPage.proceedToCalculatorButton).isVisible();
         loanPage.proceedToCalculatorButton.scrollIntoViewIfNeeded();

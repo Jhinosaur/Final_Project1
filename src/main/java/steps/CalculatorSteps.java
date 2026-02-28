@@ -2,6 +2,7 @@ package steps;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import io.qameta.allure.Step;
 import org.testng.Assert;
 import pages.CalculatorPage;
 
@@ -25,12 +26,14 @@ public class CalculatorSteps {
         return calculatorPage.numberInputs.nth(1);
     }
 
+    @Step("Open loan calculator")
     public CalculatorSteps shouldBeOpened() {
         assertThat(calculatorPage.root).isVisible();
         assertThat(calculatorPage.monthlyPaymentValue).isVisible();
         return this;
     }
 
+    @Step("Set loan amount to {amount}")
     public CalculatorSteps setAmount(int amount) {
         assertThat(amountInput()).isVisible();
         amountInput().scrollIntoViewIfNeeded();
@@ -39,7 +42,8 @@ public class CalculatorSteps {
         return this;
     }
 
-    public CalculatorSteps setDurationMonths(int months) {
+    @Step("Set duration to {months} months")
+    public CalculatorSteps setDurationMonths(int months){
         assertThat(durationInput()).isVisible();
         durationInput().scrollIntoViewIfNeeded();
         durationInput().fill(String.valueOf(months));
@@ -53,11 +57,13 @@ public class CalculatorSteps {
         return parseNumber(raw);
     }
 
-    public CalculatorSteps assertMonthlyPaymentPositive() {
+    @Step("Assert monthly payment is positive")
+    public CalculatorSteps assertMonthlyPaymentPositive(){
         Assert.assertTrue(readMonthlyPayment() > 0.0);
         return this;
     }
 
+    @Step("Verify longer duration gives lower payment")
     public CalculatorSteps assertLongerDurationGivesLowerPayment(int amount, int shortMonths, int longMonths) {
         setAmount(amount).setDurationMonths(shortMonths);
         double shortPay = readMonthlyPayment();
