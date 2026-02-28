@@ -16,6 +16,7 @@ public class BusinessSteps extends CommonSteps {
         this.businessPage = new BusinessPage(page);
     }
 
+    //This is unused because I changed it to a visual regression test
     public BusinessSteps goToPosTerminals() {
         hoverForBus().clickPayments();
 

@@ -1,23 +1,12 @@
 package data;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
 public class LocationTestCase {
 
-    private String area;
-    private int expectedMinResults;
-
-    public String getArea() {
-        return area;
-    }
-
-    public void setArea(String area) {
-        this.area = area;
-    }
-
-    public int getExpectedMinResults() {
-        return expectedMinResults;
-    }
-
-    public void setExpectedMinResults(int expectedMinResults) {
-        this.expectedMinResults = expectedMinResults;
-    }
+    private final String area;
+    private final int expectedMinResults;
 }

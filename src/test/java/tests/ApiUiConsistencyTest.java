@@ -38,11 +38,8 @@ public class ApiUiConsistencyTest extends BaseTest {
         ).isVisible();
 
         assertThat(
-                page.getByRole(
-                        AriaRole.LISTITEM,
-                        new Page.GetByRoleOptions()
-                                .setName(apiListItem)
-                )
+                page.getByText(apiListItem,
+                        new Page.GetByTextOptions().setExact(true))
         ).isVisible();
     }
 }

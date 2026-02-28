@@ -4,16 +4,16 @@
 Why automate this?
 I automated 2 location tests, which test if the users inputs work and the cities show correct places.
 Loan Calculator was also tested so that it shows the correct amount.
-Pos Terminal payment test shows that we get an error message on incorrect information.
 Currency Check test shows that currency exchange rate is calculated correctly.
-All these tests are important because users will be using these pages and tools .
+All these tests are important because users will be using these pages and tools.
 
-Selector Strategy
-Mostly used "a" href selectors. So that the correct links are pressed. And used find by text and classes.
+DifferentLocationsTest uses MyBatis with a local SQL database to provide dynamic test data.
 
-Flaky Test Awareness
-In the Location by input test. i first used svgs, but sometimes they weren't showing up so i switched it
-to the names in the list instead of the svgs and problem was fixed.
+A visual regression test is implemented using BackstopJS.
+It checks the POS Buying page to ensure:
+The UI layout remains consistent
+Warning messages appear correctly when invalid data is entered
 
-Mobile doesn't equal Desktop
-mobile has a burger menu so the beginning of the tests usually needed to be different.
+The project also includes API testing and API-to-UI consistency validation to ensure:
+Backend CMS data matches what is displayed on the UI
+Content changes do not break the frontend
