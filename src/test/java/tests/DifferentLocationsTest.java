@@ -1,31 +1,27 @@
 package tests;
 
 import data.LocationsDataProvider;
+import io.qameta.allure.*;
+import org.testng.Assert;
 import org.testng.annotations.Test;
-
 
 import static org.testng.Assert.assertTrue;
 
+@Epic("TBC Bank")
+@Feature("Checking locations with mybatis")
 public class DifferentLocationsTest extends BaseTest {
 
-
-    @Test(
-            dataProvider = "locationsFlow",
-            dataProviderClass = LocationsDataProvider.class
-    )
-    public void locationsAtmsFlow(String city, String tabTextGeo) {
-
-        commonSteps
-                .goToLocations();
+    @Story("User inputs location and gets results")
+    @Severity(SeverityLevel.NORMAL)
+    @Test(dataProvider = "locationsFlow", dataProviderClass = LocationsDataProvider.class)
+    public void testLocations(String area, int expectedMinResults) {
+        commonSteps.goToLocations();
 
         locationsSteps.shouldBeOpened();
-        locationsSteps.selectCity(city);
-        locationsSteps.clickTab(tabTextGeo);
-        locationsSteps.shouldHaveResults();
+        locationsSteps.searchDesiredLocation(area);
 
-        assertTrue(
-                locationsSteps.locationsPage.cards.size() > 0,
-                "No results found for city=" + city + ", tab=" + tabTextGeo
-        );
+        int actualResults = locationsSteps.getResultsCount();
+
+        Assert.assertTrue(actualResults >= expectedMinResults);
     }
 }

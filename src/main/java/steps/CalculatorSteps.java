@@ -1,52 +1,69 @@
 package steps;
 
-import com.codeborne.selenide.SelenideElement;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import io.qameta.allure.Step;
 import org.testng.Assert;
 import pages.CalculatorPage;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class CalculatorSteps {
 
-    private final CalculatorPage page = new CalculatorPage();
+    private final Page page;
+    private final CalculatorPage calculatorPage;
 
-    private SelenideElement amountInput() {
-        return page.numberInputs.get(0);
+    public CalculatorSteps(Page page) {
+        this.page = page;
+        this.calculatorPage = new CalculatorPage(page);
     }
 
-    private SelenideElement durationInput() {
-        return page.numberInputs.get(1);
+    private Locator amountInput() {
+        return calculatorPage.numberInputs.nth(0);
     }
 
+    private Locator durationInput() {
+        return calculatorPage.numberInputs.nth(1);
+    }
+
+    @Step("Open loan calculator")
     public CalculatorSteps shouldBeOpened() {
-        page.root.shouldBe(visible);
-        page.monthlyPaymentLabel.shouldBe(visible);
-        page.monthlyPaymentValue.shouldBe(visible);
+        assertThat(calculatorPage.root).isVisible();
+        assertThat(calculatorPage.monthlyPaymentValue).isVisible();
         return this;
     }
 
+    @Step("Set loan amount to {amount}")
     public CalculatorSteps setAmount(int amount) {
-        amountInput().scrollIntoView(true).shouldBe(visible, enabled).clear();
-        amountInput().setValue(String.valueOf(amount)).pressEnter();
+        assertThat(amountInput()).isVisible();
+        amountInput().scrollIntoViewIfNeeded();
+        amountInput().fill(String.valueOf(amount));
+        amountInput().press("Enter");
         return this;
     }
 
-    public CalculatorSteps setDurationMonths(int months) {
-        durationInput().scrollIntoView(true).shouldBe(visible, enabled).clear();
-        durationInput().setValue(String.valueOf(months)).pressEnter();
+    @Step("Set duration to {months} months")
+    public CalculatorSteps setDurationMonths(int months){
+        assertThat(durationInput()).isVisible();
+        durationInput().scrollIntoViewIfNeeded();
+        durationInput().fill(String.valueOf(months));
+        durationInput().press("Enter");
         return this;
     }
 
     public double readMonthlyPayment() {
-        String raw = page.monthlyPaymentValue.shouldBe(visible).getText();
+        assertThat(calculatorPage.monthlyPaymentValue).isVisible();
+        String raw = calculatorPage.monthlyPaymentValue.textContent();
         return parseNumber(raw);
     }
 
-    public CalculatorSteps assertMonthlyPaymentPositive() {
+    @Step("Assert monthly payment is positive")
+    public CalculatorSteps assertMonthlyPaymentPositive(){
         Assert.assertTrue(readMonthlyPayment() > 0.0);
         return this;
     }
 
+    @Step("Verify longer duration gives lower payment")
     public CalculatorSteps assertLongerDurationGivesLowerPayment(int amount, int shortMonths, int longMonths) {
         setAmount(amount).setDurationMonths(shortMonths);
         double shortPay = readMonthlyPayment();
@@ -64,7 +81,7 @@ public class CalculatorSteps {
         String normalized = raw.replaceAll("\\s+", " ").trim();
 
         java.util.regex.Matcher m = java.util.regex.Pattern
-                .compile("(\\d[\\d\\s]*([\\.,]\\d+)?)")
+                .compile("(\\d[\\d\\s]*([\\.]\\d+)?)")
                 .matcher(normalized);
 
         if (!m.find()) return 0.0;
@@ -75,6 +92,4 @@ public class CalculatorSteps {
 
         return Double.parseDouble(number);
     }
-
-
 }

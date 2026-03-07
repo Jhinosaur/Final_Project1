@@ -1,10 +1,13 @@
 package pages;
 
-import com.codeborne.selenide.ElementsCollection;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
-import static com.codeborne.selenide.Selenide.$$;
+public class BusinessPage extends CommonPage {
+    public final Locator posTerminalsButtons;
 
-public class BusinessPage extends CommonPage{
-    public final ElementsCollection posTerminalsButtons =
-            $$("a[href*='business/payment-systems/pos-terminals'] button");
+    public BusinessPage(Page page) {
+        super(page);
+        this.posTerminalsButtons = page.locator("a[href*='business/payment-systems/pos-terminals'] button");
+    }
 }

@@ -1,18 +1,26 @@
 package steps;
 
+import com.microsoft.playwright.Page;
+import io.qameta.allure.Step;
 import pages.LoanPage;
 
-import static com.codeborne.selenide.Condition.*;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public class LoanSteps {
 
-    private final LoanPage loanPage = new LoanPage();
+    private final Page page;
+    private final LoanPage loanPage;
 
+    public LoanSteps(Page page) {
+        this.page = page;
+        this.loanPage = new LoanPage(page);
+    }
+
+    @Step("Proceed to the calculator page")
     public LoanSteps clickProceedToCalculator() {
-        loanPage.proceedToCalculatorButton
-                .scrollIntoView("{block:'center'}")
-                .shouldBe(visible, enabled)
-                .click();
+        assertThat(loanPage.proceedToCalculatorButton).isVisible();
+        loanPage.proceedToCalculatorButton.scrollIntoViewIfNeeded();
+        loanPage.proceedToCalculatorButton.click();
         return this;
     }
 }

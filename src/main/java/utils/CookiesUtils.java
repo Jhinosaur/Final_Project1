@@ -1,22 +1,34 @@
 package utils;
 
-import com.codeborne.selenide.SelenideElement;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitForSelectorState;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$$;
-import static com.codeborne.selenide.Selenide.open;
 import static data.Constants.BASE_URL;
 
 public class CookiesUtils {
 
-    public static void openBaseAndAcceptCookies() {
-        open(BASE_URL);
+    public static void openBaseAndAcceptCookies(Page page) {
+        page.navigate(BASE_URL);
 
-        SelenideElement accept =
-                $("div.tbcx-pw-cookie-consent__actions button.primary");
+        Locator acceptButton =
+                page.getByRole(
+                        AriaRole.BUTTON,
+                        new Page.GetByRoleOptions()
+                                .setName("თანხმობა")
+                                .setExact(true)
+                );
 
-        accept.click();
+        try {
+            acceptButton.waitFor(
+                    new Locator.WaitForOptions()
+                            .setState(WaitForSelectorState.VISIBLE)
+                            .setTimeout(5000)
+            );
+
+            acceptButton.click();
+        } catch (Exception ignored) {
+        }
     }
 }

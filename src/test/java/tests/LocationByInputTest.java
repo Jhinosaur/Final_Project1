@@ -1,26 +1,24 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.testng.annotations.Test;
-import steps.CommonSteps;
-import steps.LocationsSteps;
 
 import static data.Constants.CHARGALI;
 import static data.Constants.CHAVCHAVADZE;
 
+@Epic("TBC Bank")
+@Feature("Location By Input")
 public class LocationByInputTest extends BaseTest {
 
+    @Story("User searches for locations by input")
+    @Severity(SeverityLevel.NORMAL)
     @Test
     public void locationByInput() {
-
-        CommonSteps commonSteps = new CommonSteps();
-        LocationsSteps locationsSteps = new LocationsSteps();
-
         commonSteps.goToLocations();
 
         locationsSteps.shouldBeOpened();
 
         locationsSteps.searchDesiredLocation(CHARGALI);
-
         locationsSteps.searchDesiredLocation(CHAVCHAVADZE);
     }
 }
